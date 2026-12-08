@@ -1,0 +1,239 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * APEX design system — black / silver / crimson.
+ * All colors are oklch semantic tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-display: "Archivo", "Helvetica Neue", sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-silver: var(--silver);
+  --color-silver-dim: var(--silver-dim);
+  --color-crimson: var(--crimson);
+  --color-crimson-glow: var(--crimson-glow);
+  --color-onyx: var(--onyx);
+}
+
+:root {
+  --radius: 0.125rem;
+
+  --background: oklch(0.13 0.004 260);
+  --foreground: oklch(0.96 0.002 260);
+  --onyx: oklch(0.18 0.005 260);
+  --card: oklch(0.17 0.005 260);
+  --card-foreground: oklch(0.96 0.002 260);
+  --popover: oklch(0.17 0.005 260);
+  --popover-foreground: oklch(0.96 0.002 260);
+
+  --primary: oklch(0.52 0.21 26);
+  --primary-foreground: oklch(0.98 0.002 260);
+  --secondary: oklch(0.24 0.005 260);
+  --secondary-foreground: oklch(0.93 0.002 260);
+  --muted: oklch(0.22 0.005 260);
+  --muted-foreground: oklch(0.68 0.006 260);
+  --accent: oklch(0.26 0.006 260);
+  --accent-foreground: oklch(0.96 0.002 260);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.98 0.002 260);
+
+  --border: oklch(0.28 0.004 260);
+  --input: oklch(0.28 0.004 260);
+  --ring: oklch(0.52 0.21 26);
+
+  --silver: oklch(0.86 0.004 260);
+  --silver-dim: oklch(0.6 0.005 260);
+  --crimson: oklch(0.52 0.21 26);
+  --crimson-glow: oklch(0.62 0.23 26);
+
+  --gradient-silver: linear-gradient(
+    120deg,
+    oklch(0.98 0.002 260) 0%,
+    oklch(0.72 0.005 260) 38%,
+    oklch(0.99 0.002 260) 58%,
+    oklch(0.6 0.005 260) 100%
+  );
+  --gradient-crimson: linear-gradient(120deg, var(--crimson) 0%, var(--crimson-glow) 100%);
+  --gradient-veil: linear-gradient(
+    180deg,
+    oklch(0.13 0.004 260 / 0.25) 0%,
+    oklch(0.13 0.004 260 / 0.7) 55%,
+    oklch(0.13 0.004 260) 100%
+  );
+  --shadow-elevate: 0 24px 70px -30px oklch(0 0 0 / 0.9);
+  --shadow-crimson: 0 18px 60px -22px oklch(0.52 0.21 26 / 0.55);
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--crimson);
+    color: var(--primary-foreground);
+  }
+}
+
+@utility text-silver-sheen {
+  background: var(--gradient-silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility surface-panel {
+  background:
+    linear-gradient(160deg, oklch(0.2 0.005 260) 0%, oklch(0.145 0.004 260) 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-elevate);
+}
+
+@utility hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border) 20%,
+    var(--silver-dim) 50%,
+    var(--border) 80%,
+    transparent 100%
+  );
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1s var(--ease-lux),
+    transform 1s var(--ease-lux);
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes apex-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes apex-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes apex-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes apex-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@utility animate-rise {
+  animation: apex-rise 1.1s var(--ease-lux) both;
+}
+
+@utility animate-pop {
+  animation: apex-pop 0.8s var(--ease-lux) both;
+}
+
+@utility animate-line {
+  transform-origin: left;
+  animation: apex-line 1.4s var(--ease-lux) both;
+}
+
+@utility animate-float {
+  animation: apex-float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
